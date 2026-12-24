@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คณิตพี่ไอซ์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- ส่วนหัว -->
+    <a class="site-header" href="index.html">
+      <span class="logo">
+        <!-- ไอคอนเครื่องหมาย + − × ÷ -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M4 7h6"/><path d="M14 7h6"/><path d="M5 15l4 4M9 15l-4 4"/><path d="M14 17h6"/><circle cx="17" cy="14.5" r="0.6" fill="#FFFFFF"/><circle cx="17" cy="19.5" r="0.6" fill="#FFFFFF"/></svg>
+      </span>
+      <span class="brand">คณิตพี่ไอซ์</span>
+    </a>
+
+    <!-- แถบเด่น: ชุดล่าสุด (JavaScript เติมชื่อชุดและลิงก์ให้) -->
+    <section class="hero">
+      <div class="tag" id="latest-tag">ข้อสอบคณิตศาสตร์ ม.ปลาย</div>
+      <h1>ฝึกทำข้อสอบคณิต ม.ปลาย ชุดใหม่ทุกเดือน</h1>
+      <p>ทำบนมือถือได้เลย ส่งคำตอบแล้วรู้คะแนนทันที พร้อมเฉลยละเอียดทุกข้อ</p>
+      <a class="btn btn-yellow" id="latest-link" href="#">เริ่มทำชุดล่าสุด</a>
+    </section>
+
+    <!-- ลิงก์ไปหน้าสูตรคณิต -->
+    <a class="round-card formula-link" href="formulas.html">
+      <div class="round-no"><small>สูตร</small><b>Σ</b></div>
+      <div class="round-info"><b>สูตรคณิตศาสตร์ ม.ปลาย</b><span>สรุปสูตรพร้อมโจทย์ตัวอย่างและวิธีทำ</span></div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52635F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <!-- เมนูเลือกชุดข้อสอบรายเดือน (ซ่อนไว้ถ้ายังไม่มีชุดรายเดือน) -->
+    <section class="section" id="monthly-section">
+      <h2>เลือกชุดข้อสอบ</h2>
+      <p class="hint">เลือกเดือน แล้วเลือกรอบที่ต้องการ</p>
+      <div class="months" id="months" role="group" aria-label="เลือกเดือน"></div>
+      <div class="month-title" id="month-title"></div>
+      <div id="rounds"></div>
+    </section>
+
+    <!-- ชุดฝึกตามบท -->
+    <section class="section" id="topic-section">
+      <h2>ชุดฝึกตามบท</h2>
+      <p class="hint">ฝึกเฉพาะเรื่องที่อยากทบทวน</p>
+      <div id="topics"></div>
+    </section>
+
+    <!-- คลังเอกสาร (ซ่อนไว้ถ้ายังไม่มีเอกสาร) -->
+    <section class="section" id="docs-section">
+      <h2>คลังเอกสาร</h2>
+      <p class="hint">ดาวน์โหลดหรือเปิดอ่านได้เลย</p>
+      <div id="docs"></div>
+    </section>
+
+    <!-- รู้จักพี่ไอซ์ -->
+    <section class="about">
+      <h2>รู้จักพี่ไอซ์</h2>
+      <div class="profile">
+        <img src="images/ice.jpg" alt="พี่ไอซ์ ทศพล ปัญญา">
+        <div>
+          <b>ทศพล ปัญญา</b>
+          <span>ติวเตอร์คณิตศาสตร์และเคมี ม.ปลาย เชียงใหม่ สอนมาตั้งแต่ปี 2557</span>
+        </div>
+      </div>
+      <div class="chips">
+        <span>คณิตศาสตร์ ม.ปลาย</span>
+        <span>เตรียมสอบเข้ามหาวิทยาลัย</span>
+        <span>A-Level คณิตศาสตร์ (TCAS)</span>
+      </div>
+      <div>
+        <h3>การศึกษา</h3>
+        <ul>
+          <li>กำลังศึกษาปริญญาเอก สาขาสถิติประยุกต์ คณะวิทยาศาสตร์ มหาวิทยาลัยเชียงใหม่</li>
+          <li>ปริญญาโทและปริญญาตรี คณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่</li>
+        </ul>
+      </div>
+      <div>
+        <h3>เคยติวให้นักเรียนจากโรงเรียน</h3>
+        <p>สันทรายวิทยาคม · สันป่ายางวิทยาคม · หางดงรัฐราษฎร์อุปถัมภ์ · เชียงใหม่คริสเตียน · จักรคำคณาทร (ห้องเตรียมแพทย์) · เชียงดาววิทยาคม · นวมินทราชูทิศ พายัพ</p>
+      </div>
+      <a class="btn btn-line" href="https://line.me/ti/p/lvjjrtxBkt" target="_blank" rel="noopener">สนใจเรียน ทักไลน์พี่ไอซ์</a>
+      <a class="btn btn-outline" href="https://todsaponpanya25-crypto.github.io/">ดูเว็บเคมีพี่ไอซ์</a>
+    </section>
+
+    <footer>คณิตพี่ไอซ์ · ติวคณิตศาสตร์ ม.ปลาย</footer>
+  </div>
+
+  <script src="js/exams-list.js"></script>
+  <script src="js/docs-list.js"></script>
+  <script>
+    var list = window.EXAM_LIST || [];
+    var topics = window.TOPIC_LIST || [];
+    var docs = window.DOC_LIST || [];
+    var arrow = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52635F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+    // ===== แถบเด่น: ชี้ไปชุดรายเดือนล่าสุด ถ้ายังไม่มีให้ชี้ไปชุดฝึกตามบทชุดแรก =====
+    var latest = list[list.length - 1];
+    if (latest) {
+      document.getElementById('latest-tag').textContent =
+        'ชุดล่าสุด · ' + latest.month + ' ' + latest.year + ' รอบที่ ' + latest.round;
+      document.getElementById('latest-link').href = 'exam.html?set=' + latest.id;
+    } else if (topics.length) {
+      document.getElementById('latest-link').textContent = 'เริ่มทำชุดฝึก';
+      document.getElementById('latest-link').href = 'exam.html?set=' + topics[0].id;
+    } else {
+      document.getElementById('latest-link').classList.add('hidden');
+    }
+
+    // ===== เมนูเลือกเดือน =====
+    if (!list.length) {
+      document.getElementById('monthly-section').classList.add('hidden');
+    } else {
+      var months = [];
+      list.forEach(function (exam) {
+        var key = exam.year + '-' + exam.month;
+        if (!months.some(function (m) { return m.key === key; })) {
+          months.push({ key: key, short: exam.monthShort, name: exam.month, year: exam.year });
+        }
+      });
+      var monthsBox = document.getElementById('months');
+      var roundsBox = document.getElementById('rounds');
+      var showMonth = function (key) {
+        monthsBox.querySelectorAll('button').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.dataset.key === key ? 'true' : 'false');
+        });
+        var m = months.find(function (x) { return x.key === key; });
+        document.getElementById('month-title').textContent = m.name + ' ' + m.year;
+        roundsBox.innerHTML = '';
+        list.filter(function (e) { return e.year + '-' + e.month === key; }).forEach(function (e) {
+          var a = document.createElement('a');
+          a.className = 'round-card';
+          a.href = 'exam.html?set=' + e.id;
+          a.innerHTML =
+            '<div class="round-no"><small>รอบ</small><b>' + e.round + '</b></div>' +
+            '<div class="round-info"><b>' + e.month + ' รอบที่ ' + e.round +
+            (e === latest ? '<span class="badge">ล่าสุด</span>' : '') + '</b>' +
+            '<span>' + e.title + ' · ' + e.count + ' ข้อ</span></div>' + arrow;
+          roundsBox.appendChild(a);
+        });
+      };
+      months.forEach(function (m) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'month-btn';
+        b.dataset.key = m.key;
+        b.textContent = m.short;
+        b.addEventListener('click', function () { showMonth(m.key); });
+        monthsBox.appendChild(b);
+      });
+      showMonth(months[months.length - 1].key);
+    }
+
+    // ===== ชุดฝึกตามบท =====
+    if (!topics.length) document.getElementById('topic-section').classList.add('hidden');
+    topics.forEach(function (t, i) {
+      var a = document.createElement('a');
+      a.className = 'round-card';
+      a.href = 'exam.html?set=' + t.id;
+      a.innerHTML =
+        '<div class="round-no"><small>ชุด</small><b>' + (i + 1) + '</b></div>' +
+        '<div class="round-info"><b>' + t.title + '</b><span>' + t.detail + ' · ' + t.count + ' ข้อ</span></div>' + arrow;
+      document.getElementById('topics').appendChild(a);
+    });
+
+    // ===== คลังเอกสาร (เปิดในแท็บใหม่) =====
+    if (!docs.length) document.getElementById('docs-section').classList.add('hidden');
+    docs.forEach(function (d) {
+      var a = document.createElement('a');
+      a.className = 'round-card';
+      a.href = d.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.innerHTML =
+        '<div class="round-no"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 14h6M9 17h4"/></svg></div>' +
+        '<div class="round-info"><b>' + d.title + '</b><span>' + d.detail + '</span></div>' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52635F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+      document.getElementById('docs').appendChild(a);
+    });
+  </script>
+</body>
+</html>
